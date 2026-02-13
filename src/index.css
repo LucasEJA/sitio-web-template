@@ -1,0 +1,33 @@
+/* Archivo de configuración de Tailwind CSS */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Eliminar márgenes y paddings por defecto */
+* {
+  margin: 0;
+  padding: 0;
+}
+
+/* Optimización de fuentes */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Animación de onda líquida para botones sociales */
+@keyframes liquid-wave {
+  0%,
+  100% {
+    clip-path: ellipse(140% 100% at 50% 90%);
+  }
+  25% {
+    clip-path: ellipse(140% 100% at 30% 95%);
+  }
+  50% {
+    clip-path: ellipse(140% 100% at 50% 100%);
+  }
+  75% {
+    clip-path: ellipse(140% 100% at 70% 95%);
+  }
+}

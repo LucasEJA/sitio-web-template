@@ -1,0 +1,20 @@
+import { useState, useEffect } from 'react';
+
+export const useScrollPosition = () => {
+    const [scrollY, setScrollY] = useState(0);
+    const [scrolledDown, setScrolledDown] = useState(false);
+
+    useEffect(() => {
+        const handleScroll = () => {
+            const currentScrollY = window.scrollY;
+            setScrollY(currentScrollY);
+            setScrolledDown(currentScrollY > 50);
+        };
+
+        window.addEventListener('scroll', handleScroll, { passive: true });
+
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
+
+    return { scrollY, scrolledDown };
+};
